@@ -3,7 +3,7 @@ import requests
 from .client import auth_headers, v2_url
 
 
-def embed(texts: str | list[str], model: str = "qwen3_embedding_8b", **kwargs) -> dict:
+def embed(texts: str | list[str], model: str = "Qwen/Qwen3-Embedding-8B", **kwargs) -> dict:
     resp = requests.post(
         v2_url("embeddings"),
         headers=auth_headers(),
