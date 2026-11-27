@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# test fixtures — keep the folder, ignore what's dropped in it
+data/*
+!data/.gitkeep
