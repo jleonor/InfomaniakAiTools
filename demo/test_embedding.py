@@ -1,5 +1,8 @@
-"""Run with: python -m demo.test_embedding"""
+"""Run with: python demo/test_embedding.py (or python -m demo.test_embedding)"""
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dotenv import load_dotenv
 

@@ -1,5 +1,8 @@
-"""Run with: python -m demo.test_transcription"""
+"""Run with: python demo/test_transcription.py (or python -m demo.test_transcription)"""
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dotenv import load_dotenv
 
