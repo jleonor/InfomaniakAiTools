@@ -1,14 +1,14 @@
 # InfomaniakAiTools
 
-A small demo/test harness for Infomaniak's **AI Tools** product - a managed, OpenAI-compatible inference API. It exists to evaluate Infomaniak as a possible alternative to the Modal.com GPU services that power VidSearch (a video transcription/search product): Whisper transcription, pyannote speaker diarization, and BAAI/bge-m3 embedding, each currently its own Modal app. This project exercises Infomaniak's chat, embedding, and transcription endpoints against real inputs and records what actually works.
+A small demo/test harness for Infomaniak's **AI Tools** product - a managed, OpenAI-compatible inference API. It exists to evaluate Infomaniak as a possible alternative to a Modal.com GPU setup running Whisper transcription, pyannote speaker diarization, and BAAI/bge-m3 embedding, each currently its own Modal app. This project exercises Infomaniak's chat, embedding, and transcription endpoints against real inputs and records what actually works.
 
 ## Purpose & Objective
 
-Given VidSearch's three Modal-hosted models, this project:
+Given a Modal-hosted pipeline of three GPU models (Whisper transcription, pyannote diarization, bge-m3 embedding), this project:
 
 1. Wraps Infomaniak's AI Tools OpenAI-compatible API - chat completions, text embeddings, and audio transcription - in a small reusable client
 2. Exercises each endpoint against real test data (a local audio file, a short text, a prompt) to confirm it works end to end and to pin down request/response details that Infomaniak's public docs leave incomplete or mark deprecated
-3. Surfaces where Infomaniak's managed catalog diverges from VidSearch's actual models - it has no diarization offering at all, and no bge-m3 (see [Known limitations](#known-limitations))
+3. Surfaces where Infomaniak's managed catalog diverges from that pipeline's actual models - it has no diarization offering at all, and no bge-m3 (see [Known limitations](#known-limitations))
 
 ## Requirements
 
@@ -119,8 +119,8 @@ very critical moment where trade tensions are rising. ..."}
 
 ## Known limitations
 
-- **No diarization offering at all.** Infomaniak's AI Tools catalog has no pyannote-equivalent model - LLM, embedding, speech-to-text (Whisper), and image generation only. Reproducing VidSearch's diarization step would mean self-hosting pyannote on an Infomaniak Public Cloud GPU instance (OpenStack-based, billed hourly), the same shape as the Modal app it replaces, not a managed API call.
-- **No bge-m3.** The closest managed embedding models are `bge_multilingual_gemma2`, `mini_lm_l12_v2` (free), and `Qwen/Qwen3-Embedding-8B` - a different, newer, much larger model than VidSearch's bge-m3. `embed()` defaults to Qwen3-Embedding-8B for this demo, but its vectors are **not** compatible with VidSearch's existing bge-m3 embeddings.
+- **No diarization offering at all.** Infomaniak's AI Tools catalog has no pyannote-equivalent model - LLM, embedding, speech-to-text (Whisper), and image generation only. Reproducing a pyannote diarization step would mean self-hosting it on an Infomaniak Public Cloud GPU instance (OpenStack-based, billed hourly), the same shape as the Modal app it would replace, not a managed API call.
+- **No bge-m3.** The closest managed embedding models are `bge_multilingual_gemma2`, `mini_lm_l12_v2` (free), and `Qwen/Qwen3-Embedding-8B` - different, newer, and much larger than bge-m3. `embed()` defaults to Qwen3-Embedding-8B for this demo, but its vectors are **not** compatible with bge-m3 embeddings generated elsewhere.
 - **Embedding model slugs aren't documented.** The developer docs show `bge_multilingual_gemma2` as the example, but the actual accepted values (`bge_multilingual_gemma2`, `mini_lm_l12_v2`, `Qwen/Qwen3-Embedding-8B`) were only discoverable by sending an invalid model name and reading the API's own 400 validation error.
 - **Transcription's polling response shape is undocumented.** Infomaniak's docs cover the submit request/response (`POST .../audio/transcriptions` -> `{"batch_id": ...}`) but not what `GET /1/ai/{id}/results/{batch_id}` returns while pending vs. done. `poll_result()`'s status checks (`"success"`, `"failed"`, etc.) were pinned down by calling the live endpoint, not from the docs.
 - **Chat and embeddings use the v2 routes** (`/2/ai/{id}/openai/v1/...`); the docs' example payloads are only shown on the older, explicitly deprecated v1 routes (`/1/ai/{id}/openai/...`). Transcription has no v2 route yet, so it stays on v1.
